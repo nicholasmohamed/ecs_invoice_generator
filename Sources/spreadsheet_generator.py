@@ -204,16 +204,7 @@ def write_to_spreadsheet(sheet, data):
     format_data(sheet, len(data))
     update_external_values(sheet, len(data))
 
-
 # Parse input
-data_rows = parse_keep_file(INPUT_FILE)
-write_to_spreadsheet(sheet, data_rows)
-
-# Optional: add header if sheet is empty
-#if not sheet.get_all_values():
-#    sheet.append_row(["Date", "Time"])
-
-# Append rows
-#sheet.append_rows(data_rows)
-
-#print(f"Uploaded {len(data_rows)} rows to Google Sheets.")
+def generate_invoice():
+    data_rows = parse_keep_file(INPUT_FILE)
+    write_to_spreadsheet(sheet, data_rows)
